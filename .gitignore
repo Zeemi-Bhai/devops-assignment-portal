@@ -4,11 +4,13 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+.env
 
 # Local test and personal data
 submissions.json
 data/submissions.json
 test-report.json
+test-results.xml
 
 # Self-hosted GitHub Actions runner working files
 _work/
