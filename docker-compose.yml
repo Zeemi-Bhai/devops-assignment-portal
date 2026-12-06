@@ -1,0 +1,44 @@
+services:
+  controller:
+    image: jenkins/jenkins:lts-jdk21
+    container_name: "${STUDENT_ID:?Set STUDENT_ID in .env}-jenkins-controller"
+    ports:
+      - "8080:8080"
+    volumes:
+      - jenkins-home:/var/jenkins_home
+    networks:
+      - jenkins-network
+    cpus: 2.0
+    mem_limit: 2g
+    restart: unless-stopped
+
+  agent:
+    build:
+      context: .
+      dockerfile: Dockerfile.agent
+    container_name: "${STUDENT_ID:?Set STUDENT_ID in .env}-jenkins-agent"
+    depends_on:
+      - controller
+    environment:
+      JENKINS_URL: http://controller:8080/
+      JENKINS_AGENT_NAME: "${STUDENT_ID:?Set STUDENT_ID in .env}-linux"
+      JENKINS_SECRET: "${JENKINS_AGENT_SECRET:?Set JENKINS_AGENT_SECRET in .env}"
+      JENKINS_AGENT_WORKDIR: /home/jenkins/agent
+      JENKINS_WEB_SOCKET: "true"
+    volumes:
+      - agent-workspace:/home/jenkins/agent
+    networks:
+      - jenkins-network
+    cpus: 1.0
+    mem_limit: 1g
+    restart: unless-stopped
+
+networks:
+  jenkins-network:
+    name: "${STUDENT_ID:?Set STUDENT_ID in .env}-jenkins-network"
+
+volumes:
+  jenkins-home:
+    name: "${STUDENT_ID:?Set STUDENT_ID in .env}-jenkins-home"
+  agent-workspace:
+    name: "${STUDENT_ID:?Set STUDENT_ID in .env}-agent-workspace"
