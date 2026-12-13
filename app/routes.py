@@ -36,8 +36,6 @@ def save_submissions(data_file, submissions):
 
 
 def is_valid_submission_url(value):
-    # Deliberate defect for the failed-build demonstration.
-    return True
     if any(character.isspace() for character in value):
         return False
     try:
