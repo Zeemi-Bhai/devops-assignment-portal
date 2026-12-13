@@ -21,7 +21,7 @@ python -m pytest -v
 
 You need Docker Desktop and a GitHub repository containing this project.
 
-1. Copy `.env.example` to `.env` and set `STUDENT_ID` to your registration number in lowercase:
+1. Copy `.env.example` to `.env` and set `STUDENT_ID` to your registration number in lowercase (for example `sp23-bcs-027`):
 
    ```powershell
    Copy-Item .env.example .env
@@ -29,7 +29,7 @@ You need Docker Desktop and a GitHub repository containing this project.
    ```
 
    Do not commit `.env`.
-2. Replace the placeholder Agent label at the top of `Jenkinsfile` with `<student-id>-linux`.
+2. Confirm the Agent label at the top of `Jenkinsfile` is `<student-id>-linux`; for this submission it is `sp23-bcs-027-linux`. It must match the Jenkins Agent label exactly because Jenkins labels are case-sensitive.
 3. Push this project to your GitHub repository:
 
    ```powershell

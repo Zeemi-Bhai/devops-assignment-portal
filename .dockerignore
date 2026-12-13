@@ -5,16 +5,6 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
-_work/
-_diag/
-actions-runner/
-actions-runner-win-x64-*.zip
-.credentials
-.credentials_rsaparams
-.runner
-.runner_migrated
-bin/
-externals/
 data/submissions.json
 test-report.json
 test-results.xml

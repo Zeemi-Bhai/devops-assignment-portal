@@ -1,6 +1,6 @@
 pipeline {
     agent {
-        label 'replace-with-your-registration-number-linux'
+        label 'sp23-bcs-027-linux'
     }
 
     triggers {
